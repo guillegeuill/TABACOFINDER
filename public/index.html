@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>¿Dónde comprar tabaco? — Buscador de establecimientos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0e0d;
+    --bg2: #181714;
+    --bg3: #211f1c;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0ece6;
+    --muted: #8a867f;
+    --hint: #524e49;
+    --accent: #d4954a;
+    --accent2: #e8b87a;
+    --accent-bg: rgba(212,149,74,0.12);
+    --green: #4aad7a;
+    --green-bg: rgba(74,173,122,0.12);
+    --green-border: rgba(74,173,122,0.3);
+    --red: #d45b4a;
+    --red-bg: rgba(212,91,74,0.12);
+    --red-border: rgba(212,91,74,0.3);
+    --blue: #5b9bd4;
+    --blue-bg: rgba(91,155,212,0.1);
+    --blue-border: rgba(91,155,212,0.25);
+    --gray-bg: rgba(255,255,255,0.05);
+    --radius: 10px;
+    --radius-lg: 16px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-weight: 400; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+  .hero { padding: 4rem 1.5rem 2.5rem; max-width: 760px; margin: 0 auto; text-align: center; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-bg); border: 1px solid rgba(212,149,74,0.25); border-radius: 20px; padding: 4px 14px; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 400; line-height: 1.1; color: var(--text); margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: var(--accent2); }
+  .hero p { font-size: 16px; color: var(--muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+  .divider { width: 1px; height: 40px; background: var(--border2); margin: 0 auto 2rem; }
+
+  .panel { max-width: 680px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+  .search-box { background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
+
+  .field-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  .field-full { margin-bottom: 1rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+
+  input[type="text"], input[type="time"], select {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius);
+    color: var(--text); font-family: var(--font-body); font-size: 14px; padding: 10px 14px;
+    outline: none; transition: border-color 0.15s; appearance: none; -webkit-appearance: none;
+  }
+  input[type="text"]:focus, input[type="time"]:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--hint); }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a867f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; cursor: pointer; }
+  select option { background: #211f1c; }
+
+  .hora-now-btn { font-family: var(--font-body); font-size: 11px; padding: 2px 8px; border: 1px solid var(--border2); border-radius: 20px; background: transparent; color: var(--muted); cursor: pointer; margin-left: 6px; transition: color 0.15s, border-color 0.15s; }
+  .hora-now-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  .section-heading { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .tipo-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 1rem; }
+  .tipo-chip { display: flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 20px; border: 1px solid var(--border2); background: transparent; font-family: var(--font-body); font-size: 13px; color: var(--muted); cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s; }
+  .tipo-chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .tipo-chip:hover { color: var(--text); background: var(--bg3); }
+  .tipo-chip.active { color: var(--accent2); border-color: var(--accent); background: var(--accent-bg); }
+
+  .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 1.25rem; }
+  .cb-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .cb-row input[type="checkbox"] { display: none; }
+  .cb-box { width: 17px; height: 17px; border: 1px solid var(--border2); border-radius: 4px; background: var(--bg3); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; }
+  .cb-row input:checked + .cb-box { background: var(--accent); border-color: var(--accent); }
+  .cb-box svg { width: 10px; height: 10px; stroke: #0f0e0d; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.1s; }
+  .cb-row input:checked + .cb-box svg { opacity: 1; }
+  .cb-label { font-size: 13px; color: var(--text); user-select: none; }
+
+  .btn-search { width: 100%; padding: 13px; background: var(--accent); color: #0f0e0d; border: none; border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 0.02em; transition: background 0.15s, opacity 0.15s; }
+  .btn-search:hover { background: var(--accent2); }
+  .btn-search:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-search svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .results-count { font-size: 13px; color: var(--muted); }
+  .results-loc { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  .result-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.1rem 1.25rem; margin-bottom: 10px; transition: border-color 0.15s; }
+  .result-card:hover { border-color: var(--border2); }
+  .result-card.open { border-left: 2px solid var(--green); }
+  .result-card.closed { border-left: 2px solid var(--red); }
+  .result-card.unknown { border-left: 2px solid var(--hint); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .card-name { font-size: 15px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 7px; }
+  .card-name svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .card-addr { font-size: 13px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+  .card-addr svg { width: 12px; height: 12px; stroke: var(--hint); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card-badges { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 20px; border: 1px solid transparent; white-space: nowrap; font-weight: 400; }
+  .badge-open { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .badge-closed { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .badge-unknown { background: var(--gray-bg); color: var(--muted); border-color: var(--border); }
+  .badge-tipo { background: var(--accent-bg); color: var(--accent2); border-color: rgba(212,149,74,0.25); }
+
+  .card-hours { font-size: 13px; color: var(--muted); margin: 6px 0; display: flex; align-items: center; gap: 6px; }
+  .card-hours svg { width: 13px; height: 13px; stroke: var(--hint); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .card-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 20px; background: var(--bg3); color: var(--muted); border: 1px solid var(--border); display: flex; align-items: center; gap: 4px; }
+  .pill svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pill.hi { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+  .pill.warn { background: var(--accent-bg); color: var(--accent2); border-color: rgba(212,149,74,0.25); }
+
+  .card-nota { font-size: 12px; color: var(--hint); margin-top: 7px; font-style: italic; }
+
+  /* ---- VERIFICACIONES ---- */
+  .verif-section { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .verif-title { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+
+  .verif-summary { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .verif-stat { display: flex; align-items: center; gap: 5px; font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 1px solid; }
+  .verif-stat.abierto-ok { color: var(--green); background: var(--green-bg); border-color: var(--green-border); }
+  .verif-stat.abierto-no { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
+  .verif-stat.tarjeta-ok { color: var(--blue); background: var(--blue-bg); border-color: var(--blue-border); }
+  .verif-stat.tarjeta-no { color: var(--accent2); background: var(--accent-bg); border-color: rgba(212,149,74,0.25); }
+  .verif-stat svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .verif-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .verif-item { font-size: 12px; color: var(--muted); display: flex; align-items: flex-start; gap: 6px; line-height: 1.4; }
+  .verif-item svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 1px; }
+  .verif-item.v-ok { color: var(--green); }
+  .verif-item.v-no { color: var(--red); }
+  .verif-item .verif-time { color: var(--hint); font-size: 11px; margin-left: auto; white-space: nowrap; padding-left: 8px; }
+
+  .btn-verif { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-body); font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border2); background: transparent; color: var(--muted); cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s; }
+  .btn-verif:hover { color: var(--text); background: var(--bg3); }
+  .btn-verif svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 1.5rem; width: 100%; max-width: 400px; }
+  .modal-title { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; }
+  .modal-name { color: var(--accent2); }
+
+  .verif-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+  .verif-opt { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg3); }
+  .verif-opt-title { font-size: 13px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .verif-opt-title svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .verif-opt-btns { display: flex; gap: 6px; }
+  .vbtn { flex: 1; padding: 7px; border-radius: 8px; border: 1px solid var(--border2); background: transparent; font-family: var(--font-body); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--muted); transition: all 0.15s; }
+  .vbtn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .vbtn:hover { color: var(--text); border-color: var(--border2); background: var(--bg2); }
+  .vbtn.selected-yes { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+  .vbtn.selected-no { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+  .modal-comment { width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--text); font-family: var(--font-body); font-size: 13px; padding: 10px 12px; outline: none; resize: vertical; min-height: 70px; margin-bottom: 1rem; transition: border-color 0.15s; }
+  .modal-comment:focus { border-color: var(--accent); }
+  .modal-comment::placeholder { color: var(--hint); }
+
+  .modal-footer { display: flex; gap: 8px; justify-content: flex-end; }
+  .btn-cancel { padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--border2); background: transparent; font-family: var(--font-body); font-size: 13px; color: var(--muted); cursor: pointer; }
+  .btn-cancel:hover { color: var(--text); }
+  .btn-enviar { padding: 8px 18px; border-radius: var(--radius); border: none; background: var(--accent); font-family: var(--font-body); font-size: 13px; font-weight: 500; color: #0f0e0d; cursor: pointer; transition: background 0.15s; }
+  .btn-enviar:hover { background: var(--accent2); }
+  .btn-enviar:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--bg2); border: 1px solid var(--border2); border-radius: 20px; padding: 10px 20px; font-size: 13px; color: var(--text); opacity: 0; transition: opacity 0.2s, transform 0.2s; z-index: 200; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .info-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 8px; display: flex; gap: 8px; align-items: flex-start; }
+  .info-box svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 2px; }
+  .info-box.warn svg { stroke: var(--muted); }
+
+  .loading-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .spinner { width: 32px; height: 32px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .empty-state svg { width: 36px; height: 36px; stroke: var(--hint); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; margin: 0 auto 14px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .result-card { animation: fadeUp 0.3s ease both; }
+  .result-card:nth-child(2) { animation-delay: 0.05s; }
+  .result-card:nth-child(3) { animation-delay: 0.1s; }
+  .result-card:nth-child(4) { animation-delay: 0.15s; }
+  .result-card:nth-child(5) { animation-delay: 0.2s; }
+  .result-card:nth-child(6) { animation-delay: 0.25s; }
+  .result-card:nth-child(7) { animation-delay: 0.3s; }
+
+  footer { text-align: center; padding: 2rem 1.5rem; font-size: 12px; color: var(--hint); border-top: 1px solid var(--border); max-width: 680px; margin: 0 auto; }
+
+  @media (max-width: 520px) {
+    .field-row { grid-template-columns: 1fr; }
+    .req-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+    .card-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-eyebrow">
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10h12M4 6h8M6 2h4"/></svg>
+    España · Buscador local
+  </div>
+  <h1>¿Dónde comprar<br/><em>tabaco</em> ahora?</h1>
+  <p>Encuentra estancos, bares, gasolineras y más. Filtra por horario y pago. Verifica con otros usuarios.</p>
+</header>
+
+<div class="divider"></div>
+
+<main class="panel">
+  <div class="search-box">
+    <div class="field-full">
+      <label class="field-label" for="ubicacion">Ubicación</label>
+      <input type="text" id="ubicacion" placeholder="Ciudad, barrio o calle… Ej: Reus, Barcelona Gràcia" />
+    </div>
+    <div class="field-row">
+      <div>
+        <label class="field-label" for="hora">Hora <button class="hora-now-btn" onclick="setNow()">Ahora mismo</button></label>
+        <input type="time" id="hora" />
+      </div>
+      <div>
+        <label class="field-label" for="dia">Día</label>
+        <select id="dia">
+          <option value="hoy">Hoy</option>
+          <option value="lunes">Lunes</option>
+          <option value="martes">Martes</option>
+          <option value="miércoles">Miércoles</option>
+          <option value="jueves">Jueves</option>
+          <option value="viernes">Viernes</option>
+          <option value="sábado">Sábado</option>
+          <option value="domingo">Domingo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-heading">Tipo de establecimiento</div>
+    <div class="tipo-grid" id="tipoGrid">
+      <button class="tipo-chip active" data-tipo="estanco">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Estanco
+      </button>
+      <button class="tipo-chip active" data-tipo="bar">
+        <svg viewBox="0 0 24 24"><path d="M8 22V12m0 0c0-3 2-5 4-5s4 2 4 5m-4-5V2m6 10h2m-14 0H2"/></svg>Bar / Cafetería
+      </button>
+      <button class="tipo-chip active" data-tipo="gasolinera">
+        <svg viewBox="0 0 24 24"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 22h14M13 6h4l2 2v6h-6M17 14v4"/></svg>Gasolinera
+      </button>
+      <button class="tipo-chip active" data-tipo="kiosko">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 10h18M8 7V4M16 7V4"/></svg>Kiosko
+      </button>
+      <button class="tipo-chip" data-tipo="hotel">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 10h8M8 14h5M2 7h20"/></svg>Hotel / Hostal
+      </button>
+      <button class="tipo-chip" data-tipo="restaurante">
+        <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Restaurante
+      </button>
+      <button class="tipo-chip" data-tipo="casino">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15s1-5 5-5 5 5 5 5"/><circle cx="12" cy="9" r="1"/></svg>Casino / Bingo
+      </button>
+    </div>
+
+    <div class="section-heading">Requisitos de pago y disponibilidad</div>
+    <div class="req-grid">
+      <label class="cb-row"><input type="checkbox" id="tarjeta" checked /><span class="cb-box"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></span><span class="cb-label">Acepta tarjeta</span></label>
+      <label class="cb-row"><input type="checkbox" id="contactless" /><span class="cb-box"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></span><span class="cb-label">Pago contactless</span></label>
+      <label class="cb-row"><input type="checkbox" id="abierto" checked /><span class="cb-box"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></span><span class="cb-label">Solo abiertos</span></label>
+      <label class="cb-row"><input type="checkbox" id="bizum" /><span class="cb-box"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></span><span class="cb-label">Acepta Bizum</span></label>
+    </div>
+
+    <button class="btn-search" id="btnBuscar" onclick="buscar()">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Buscar establecimientos
+    </button>
+  </div>
+
+  <div id="resultsArea"></div>
+</main>
+
+<footer>Los datos mostrados son orientativos y generados mediante inteligencia artificial. Las verificaciones son aportadas por usuarios. Comprueba siempre la información directamente con el establecimiento.</footer>
+
+<!-- MODAL VERIFICACIÓN -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">¿Pudiste comprar tabaco?</div>
+    <div class="modal-sub">Verificando: <span class="modal-name" id="modalNombre"></span></div>
+
+    <div class="verif-options">
+      <div class="verif-opt">
+        <div class="verif-opt-title">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          ¿Estaba abierto a esa hora?
+        </div>
+        <div class="verif-opt-btns">
+          <button class="vbtn" id="vAbiertoSi" onclick="selVerif('abierto', true)">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Sí, abierto
+          </button>
+          <button class="vbtn" id="vAbiertoNo" onclick="selVerif('abierto', false)">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Estaba cerrado
+          </button>
+        </div>
+      </div>
+      <div class="verif-opt">
+        <div class="verif-opt-title">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          ¿Aceptaba pago con tarjeta?
+        </div>
+        <div class="verif-opt-btns">
+          <button class="vbtn" id="vTarjetaSi" onclick="selVerif('tarjeta', true)">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Sí, con tarjeta
+          </button>
+          <button class="vbtn" id="vTarjetaNo" onclick="selVerif('tarjeta', false)">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Solo efectivo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <textarea class="modal-comment" id="modalComment" placeholder="Comentario opcional (ej: cerrado por vacaciones, solo tarjeta en compras +10€…)" maxlength="200"></textarea>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-enviar" id="btnEnviar" onclick="enviarVerificacion()">Enviar verificación</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ---- STORAGE KEY ---- */
+  const STORE_KEY = 'tabaco_verificaciones_v1';
+
+  function loadVerifs() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch { return {}; }
+  }
+
+  function saveVerifs(data) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {}
+  }
+
+  /* ---- INIT ---- */
+  function setNow() {
+    const n = new Date();
+    document.getElementById('hora').value =
+      String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+  }
+  setNow();
+
+  document.querySelectorAll('.tipo-chip').forEach(chip => {
+    chip.addEventListener('click', () => chip.classList.toggle('active'));
+  });
+
+  function getTiposActivos() {
+    return Array.from(document.querySelectorAll('.tipo-chip.active')).map(c => c.dataset.tipo);
+  }
+
+  /* ---- ICONS ---- */
+  const iconosTipo = {
+    estanco: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+    bar: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22V12m0 0c0-3 2-5 4-5s4 2 4 5m-4-5V2m6 10h2m-14 0H2"/></svg>`,
+    gasolinera: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 22h14M13 6h4l2 2v6h-6M17 14v4"/></svg>`,
+    kiosko: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 10h18M8 7V4M16 7V4"/></svg>`,
+    hotel: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 10h8M8 14h5M2 7h20"/></svg>`,
+    restaurante: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>`,
+    casino: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15s1-5 5-5 5 5 5 5"/><circle cx="12" cy="9" r="1"/></svg>`,
+    otro: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>`
+  };
+
+  const iconClock = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+  const iconPin = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+  const iconCard = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`;
+  const iconCash = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>`;
+  const iconWifi = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
+  const iconPhone = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.92 16.92z"/></svg>`;
+  const iconSmoking = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h15a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H2v-6z"/><path d="M17 16v-4a2 2 0 0 1 2-2h3"/><path d="M19 8c0-2.5-2-4-2-7"/></svg>`;
+  const iconMobile = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+  const iconInfo = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+  const iconCheck = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const iconX = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+  const iconUsers = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+
+  /* ---- MODAL STATE ---- */
+  let currentEstabId = null;
+  let currentEstabNombre = null;
+  let verifState = { abierto: null, tarjeta: null };
+
+  function abrirModal(id, nombre) {
+    currentEstabId = id;
+    currentEstabNombre = nombre;
+    verifState = { abierto: null, tarjeta: null };
+    document.getElementById('modalNombre').textContent = nombre;
+    document.getElementById('modalComment').value = '';
+    ['vAbiertoSi','vAbiertoNo','vTarjetaSi','vTarjetaNo'].forEach(id => {
+      document.getElementById(id).className = 'vbtn';
+    });
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    currentEstabId = null;
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) cerrarModal();
+  });
+
+  function selVerif(campo, valor) {
+    verifState[campo] = valor;
+    if (campo === 'abierto') {
+      document.getElementById('vAbiertoSi').className = 'vbtn' + (valor ? ' selected-yes' : '');
+      document.getElementById('vAbiertoNo').className = 'vbtn' + (!valor ? ' selected-no' : '');
+    } else {
+      document.getElementById('vTarjetaSi').className = 'vbtn' + (valor ? ' selected-yes' : '');
+      document.getElementById('vTarjetaNo').className = 'vbtn' + (!valor ? ' selected-no' : '');
+    }
+  }
+
+  function enviarVerificacion() {
+    if (verifState.abierto === null && verifState.tarjeta === null) {
+      showToast('Responde al menos una pregunta');
+      return;
+    }
+    const verifs = loadVerifs();
+    if (!verifs[currentEstabId]) verifs[currentEstabId] = [];
+
+    const now = new Date();
+    const entrada = {
+      abierto: verifState.abierto,
+      tarjeta: verifState.tarjeta,
+      comentario: document.getElementById('modalComment').value.trim().slice(0, 200),
+      hora: now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+      fecha: now.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' })
+    };
+    verifs[currentEstabId].unshift(entrada);
+    if (verifs[currentEstabId].length > 10) verifs[currentEstabId] = verifs[currentEstabId].slice(0, 10);
+    saveVerifs(verifs);
+
+    cerrarModal();
+    showToast('¡Verificación enviada, gracias!');
+    actualizarVerifCard(currentEstabId, verifs[currentEstabId]);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  /* ---- RENDER VERIF SECTION ---- */
+  function renderVerifSection(id, nombre) {
+    const verifs = loadVerifs();
+    const lista = verifs[id] || [];
+    return buildVerifHTML(id, nombre, lista);
+  }
+
+  function buildVerifHTML(id, nombre, lista) {
+    const abiertoSi = lista.filter(v => v.abierto === true).length;
+    const abiertoNo = lista.filter(v => v.abierto === false).length;
+    const tarjetaSi = lista.filter(v => v.tarjeta === true).length;
+    const tarjetaNo = lista.filter(v => v.tarjeta === false).length;
+    const total = lista.length;
+
+    let html = `<div class="verif-section" id="verif-${id}">
+      <div class="verif-title">${iconUsers} Verificaciones de usuarios</div>`;
+
+    if (total > 0) {
+      html += `<div class="verif-summary">`;
+      if (abiertoSi + abiertoNo > 0) {
+        html += `<span class="verif-stat abierto-ok">${iconCheck}Abierto: ${abiertoSi}</span>`;
+        html += `<span class="verif-stat abierto-no">${iconX}Cerrado: ${abiertoNo}</span>`;
+      }
+      if (tarjetaSi + tarjetaNo > 0) {
+        html += `<span class="verif-stat tarjeta-ok">${iconCard}Tarjeta: ${tarjetaSi}</span>`;
+        html += `<span class="verif-stat tarjeta-no">${iconCash}Solo efectivo: ${tarjetaNo}</span>`;
+      }
+      html += `</div><div class="verif-list">`;
+      lista.slice(0, 4).forEach(v => {
+        const parts = [];
+        if (v.abierto === true) parts.push({ cls: 'v-ok', icon: iconCheck, txt: 'Estaba abierto' });
+        if (v.abierto === false) parts.push({ cls: 'v-no', icon: iconX, txt: 'Estaba cerrado' });
+        if (v.tarjeta === true) parts.push({ cls: 'v-ok', icon: iconCard, txt: 'Acepta tarjeta' });
+        if (v.tarjeta === false) parts.push({ cls: 'v-no', icon: iconCash, txt: 'Solo efectivo' });
+        parts.forEach(p => {
+          html += `<div class="verif-item ${p.cls}">${p.icon}<span>${p.txt}${v.comentario ? ` — <em style="color:var(--hint);font-style:italic;">${v.comentario}</em>` : ''}</span><span class="verif-time">${v.hora} ${v.fecha}</span></div>`;
+        });
+      });
+      html += `</div>`;
+    } else {
+      html += `<div style="font-size:12px;color:var(--hint);margin-bottom:10px;">Todavía sin verificaciones. ¡Sé el primero!</div>`;
+    }
+
+    html += `<button class="btn-verif" onclick="abrirModal('${id}', '${nombre.replace(/'/g,"\\'")}')">
+      ${iconCheck} Verificar este establecimiento
+    </button></div>`;
+    return html;
+  }
+
+  function actualizarVerifCard(id, lista) {
+    const el = document.getElementById(`verif-${id}`);
+    if (el) el.outerHTML = buildVerifHTML(id, currentEstabNombre, lista);
+  }
+
+  /* ---- BUSCAR ---- */
+  async function buscar() {
+    const ubicacion = document.getElementById('ubicacion').value.trim();
+    const hora = document.getElementById('hora').value;
+    const dia = document.getElementById('dia').value;
+    const tarjeta = document.getElementById('tarjeta').checked;
+    const contactless = document.getElementById('contactless').checked;
+    const soloAbiertos = document.getElementById('abierto').checked;
+    const bizum = document.getElementById('bizum').checked;
+    const tipos = getTiposActivos();
+    const area = document.getElementById('resultsArea');
+
+    if (!ubicacion) {
+      area.innerHTML = `<div class="empty-state">${iconPin}<p>Introduce una ubicación para buscar.</p></div>`;
+      return;
+    }
+    if (tipos.length === 0) {
+      area.innerHTML = `<div class="empty-state">${iconInfo}<p>Selecciona al menos un tipo de establecimiento.</p></div>`;
+      return;
+    }
+
+    const btn = document.getElementById('btnBuscar');
+    btn.disabled = true;
+    area.innerHTML = `<div class="loading-state"><div class="spinner"></div><p>Buscando establecimientos en <strong>${ubicacion}</strong>…</p></div>`;
+
+    const diaTexto = dia === 'hoy' ? 'hoy' : `el ${dia}`;
+    const filtros = [];
+    if (tarjeta) filtros.push('aceptan pago con tarjeta');
+    if (contactless) filtros.push('pago contactless');
+    if (bizum) filtros.push('aceptan Bizum');
+    if (soloAbiertos) filtros.push('están abiertos en ese horario');
+
+    const prompt = `Eres un asistente experto en comercios de España. El usuario busca establecimientos que vendan tabaco en: "${ubicacion}", ${diaTexto} a las ${hora || 'hora actual'}.
+Tipos de establecimiento buscados: ${tipos.join(', ')}.
+${filtros.length ? 'Preferencias: ' + filtros.join(', ') + '.' : ''}
+
+CONTEXTO LEGAL (España):
+- Estancos: venta libre sin restricciones.
+- Bares/restaurantes: pueden vender en máquinas expendedoras o mostrador si tienen licencia auxiliar. No todos.
+- Gasolineras: muchas abiertas 24h con tienda de tabaco.
+- Kioscos: algunos con licencia mixta.
+- Hoteles: pueden tener máquinas expendedoras.
+- Casinos/Bingos: venta interna habitual.
+
+Genera entre 5 y 7 establecimientos ficticios pero muy realistas para esa zona. Responde SOLO JSON puro sin markdown ni backticks:
+
+{"busqueda":{"ubicacion":"...","hora":"...","dia":"..."},"establecimientos":[{"nombre":"...","tipo":"estanco|bar|gasolinera|kiosko|hotel|restaurante|casino|otro","tipo_label":"nombre descriptivo","direccion":"Calle y número, barrio","estado":"abierto|cerrado|desconocido","horario_hoy":"HH:MM–HH:MM","acepta_tarjeta":true,"acepta_contactless":false,"acepta_bizum":false,"venta_tabaco":"libre|máquina expendedora|mostrador con licencia","telefono":"9XX XXX XXX","nota":"detalle breve útil"}],"consejo":"consejo práctico breve"}`;
+
+    try {
+      const response = await fetch('/api/claude', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1500,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await response.json();
+      const text = data.content.map(i => i.text || '').join('');
+      const clean = text.replace(/```json|```/g, '').trim();
+      const parsed = JSON.parse(clean);
+      renderResults(parsed, { soloAbiertos });
+    } catch (err) {
+      area.innerHTML = `<div class="empty-state">${iconInfo}<p>Error al conectar. Comprueba tu conexión e inténtalo de nuevo.</p></div>`;
+    }
+    btn.disabled = false;
+  }
+
+  /* ---- RENDER RESULTS ---- */
+  function renderResults(data, { soloAbiertos }) {
+    const { establecimientos, busqueda, consejo } = data;
+    const area = document.getElementById('resultsArea');
+
+    let lista = establecimientos || [];
+    if (soloAbiertos) lista = lista.filter(e => e.estado === 'abierto');
+
+    let html = `<div class="results-header">
+      <span class="results-count">${lista.length} resultado${lista.length !== 1 ? 's' : ''}</span>
+      <span class="results-loc">${busqueda.ubicacion} · ${busqueda.dia} ${busqueda.hora}</span>
+    </div>`;
+
+    if (lista.length === 0) {
+      html += `<div class="empty-state"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12s1-4 4-4 4 4 4 4"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><p>Sin resultados con estos filtros.<br/>Prueba a quitar «solo abiertos» o amplía el tipo.</p></div>`;
+    } else {
+      lista.forEach((e, i) => {
+        const id = `estab-${i}-${e.nombre.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'')}`;
+        const estadoClass = e.estado === 'abierto' ? 'open' : e.estado === 'cerrado' ? 'closed' : 'unknown';
+        const badgeEstado = e.estado === 'abierto' ? 'badge-open' : e.estado === 'cerrado' ? 'badge-closed' : 'badge-unknown';
+        const labelEstado = e.estado === 'abierto' ? 'Abierto' : e.estado === 'cerrado' ? 'Cerrado' : 'Horario desconocido';
+        const icono = iconosTipo[e.tipo] || iconosTipo.otro;
+
+        const pills = [];
+        if (e.acepta_tarjeta) pills.push(`<span class="pill hi">${iconCard}Tarjeta</span>`);
+        else pills.push(`<span class="pill warn">${iconCash}Solo efectivo</span>`);
+        if (e.acepta_contactless) pills.push(`<span class="pill hi">${iconWifi}Contactless</span>`);
+        if (e.acepta_bizum) pills.push(`<span class="pill hi">${iconMobile}Bizum</span>`);
+        if (e.venta_tabaco) pills.push(`<span class="pill">${iconSmoking}${e.venta_tabaco}</span>`);
+        if (e.telefono) pills.push(`<span class="pill">${iconPhone}${e.telefono}</span>`);
+
+        html += `
+          <div class="result-card ${estadoClass}">
+            <div class="card-top">
+              <div>
+                <div class="card-name">${icono}${e.nombre}</div>
+                <div class="card-addr">${iconPin}${e.direccion}</div>
+              </div>
+              <div class="card-badges">
+                <span class="badge badge-tipo">${e.tipo_label || e.tipo}</span>
+                <span class="badge ${badgeEstado}">${labelEstado}</span>
+              </div>
+            </div>
+            ${e.horario_hoy ? `<div class="card-hours">${iconClock}${e.horario_hoy}</div>` : ''}
+            <div class="card-pills">${pills.join('')}</div>
+            ${e.nota ? `<div class="card-nota">${e.nota}</div>` : ''}
+            ${renderVerifSection(id, e.nombre)}
+          </div>`;
+      });
+    }
+
+    if (consejo) html += `<div class="info-box">${iconInfo}<span>${consejo}</span></div>`;
+    html += `<div class="info-box warn" style="margin-top:8px;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Datos orientativos generados por IA. Las verificaciones son aportadas por usuarios y se guardan en este dispositivo.</span></div>`;
+
+    area.innerHTML = html;
+  }
+</script>
+</body>
+</html>
